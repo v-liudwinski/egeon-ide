@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Egeon</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <header id="titlebar" data-tauri-drag-region>
+      <div class="tb-brand" data-tauri-drag-region><span class="logo" data-logo></span><span data-tauri-drag-region>Egeon</span></div>
+      <div class="tb-title" id="tbTitle" data-tauri-drag-region></div>
+      <div class="tb-actions">
+        <button id="panelToggle" class="tb-btn" title="Files panel" data-icon="panel"></button>
+        <span class="tb-sep"></span>
+        <button id="winMin" class="tb-win" title="Minimize" data-icon="min"></button>
+        <button id="winMax" class="tb-win" title="Maximize" data-icon="max"></button>
+        <button id="winClose" class="tb-win close" title="Close" data-icon="x"></button>
+      </div>
+    </header>
+
+    <aside id="side">
+      <button id="new" class="side-btn strong" data-icon="plus">New chat</button>
+      <button id="open" class="side-btn" data-icon="folder"><span id="folderName">Open folder</span></button>
+      <div class="side-label">Recent</div>
+      <nav id="history" aria-label="Chat history"></nav>
+      <div id="index" class="index" hidden>
+        <span class="dot"></span>
+        <div class="idx-text"><b>Semantic index</b><small id="idxLine1"></small><small id="idxLine2"></small></div>
+        <button id="reindex" class="ghost-icon sm" title="Rebuild index" data-icon="refresh"></button>
+      </div>
+      <button id="settings" class="side-btn" data-icon="sliders">Settings</button>
+    </aside>
+
+    <section id="app">
+      <main id="log" aria-live="polite">
+        <div id="empty">
+          <span class="logo big" data-logo></span>
+          <h1>What are we building?</h1>
+          <p id="emptyHint"></p>
+          <div class="suggestions">
+            <button data-prompt="Give me a tour of this codebase: structure, main modules and how they fit together." data-icon="compass">Explain this codebase</button>
+            <button data-prompt="Find likely bugs in this project and fix the most important one." data-icon="bug">Find and fix a bug</button>
+            <button data-prompt="Add tests for the most critical untested code and run them." data-icon="check">Write tests</button>
+          </div>
+        </div>
+      </main>
+
+      <div id="dock">
+        <div id="toast" role="status"></div>
+        <form id="composer">
+          <div id="chips"></div>
+          <textarea id="input" rows="1" placeholder="Message Egeon…" aria-label="Message"></textarea>
+          <div class="bar">
+            <button type="button" id="attach" class="ghost-icon" title="Attach files (PDF, DOCX, text, images)" data-icon="clip"></button>
+            <button type="button" id="mic" class="ghost-icon" title="Voice input" data-icon="mic"></button>
+            <div class="spacer"></div>
+            <label class="model" data-icon="cpu"><select id="model" aria-label="Model"></select></label>
+            <label class="switch" title="Run edits and commands without asking">
+              <input type="checkbox" id="auto" /><span class="track"></span>Auto
+            </label>
+            <button id="send" class="send" title="Send (Enter)" data-icon="up"></button>
+          </div>
+          <input type="file" id="fileInput" multiple hidden />
+        </form>
+        <div class="fine">Egeon can make mistakes. Review changes before you approve them.</div>
+      </div>
+    </section>
+
+    <aside id="panel" hidden>
+      <div class="resizer" id="resizer" title="Drag to resize"></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="panel-head">
+        <span class="ficon" id="pIcon"></span>
+        <div class="ptitle"><b id="pName"></b><small id="pPath"></small></div>
+        <div class="seg" id="pMode"><button data-mode="preview">Preview</button><button data-mode="code">Code</button></div>
+        <button class="ghost-icon sm" id="pCopy" title="Copy contents" data-icon="copy"></button>
+        <button class="ghost-icon sm" id="pOpen" title="Open with default app" data-icon="external"></button>
+        <button class="ghost-icon sm" id="pReveal" title="Show in folder" data-icon="folder"></button>
+        <button class="ghost-icon sm" id="pClose" title="Close panel" data-icon="x"></button>
+      </div>
+      <div id="pBody" class="pbody"></div>
+    </aside>
+
+    <dialog id="settingsDlg">
+      <form method="dialog">
+        <h2>Settings</h2>
+        <label class="field">
+          <span>Ollama API key <em id="ollamaState"></em></span>
+          <input id="ollamaKey" type="password" autocomplete="off" placeholder="Paste a new key to replace" />
+          <small>Chat models. Create at ollama.com/settings/keys</small>
+        </label>
+        <label class="field">
+          <span>Groq API key <em id="groqState"></em></span>
+          <input id="groqKey" type="password" autocomplete="off" placeholder="Paste a new key to replace" />
+          <small>Voice input (whisper-large-v3-turbo). Create at console.groq.com/keys</small>
+        </label>
+        <label class="field">
+          <span>Embedding model</span>
+          <input id="embedModel" autocomplete="off" placeholder="embeddinggemma" />
+          <small>Adds meaning-based search to the semantic index. Tried on Ollama cloud, then on a local Ollama. Leave empty for keyword search only.</small>
+        </label>
+        <label class="field" id="memoryField">
+          <span>Project memory <em id="memoryFolder"></em></span>
+          <textarea id="memoryText" rows="5" placeholder="Facts Egeon should always know about this folder. Egeon adds notes here too."></textarea>
+        </label>
+        <menu><button value="cancel" class="btn">Cancel</button><button value="save" class="btn primary">Save</button></menu>
+      </form>
+    </dialog>
+  </body>
+</html>

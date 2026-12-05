@@ -1,0 +1,61 @@
+# Push a tag like v0.2.0 to build and publish a GitHub release:
+#   Windows: portable .exe (single file) + installers, macOS: .dmg, Linux: .AppImage (single file) + .deb
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+          - os: ubuntu-22.04
+          - os: macos-latest # Apple Silicon
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - run: npm ci
+      - run: npm test
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Egeon ${{ github.ref_name }}
+          releaseBody: "Windows: download the portable .exe and run it. macOS: .dmg. Linux: .AppImage (chmod +x, run)."
+          releaseDraft: false
+
+      - name: Upload portable Windows exe
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp src-tauri/target/release/egeon-ide.exe "Egeon-${GITHUB_REF_NAME}-windows-x64-portable.exe"
+          gh release upload "$GITHUB_REF_NAME" "Egeon-${GITHUB_REF_NAME}-windows-x64-portable.exe" --clobber

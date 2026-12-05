@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd3ff"/>
+      <stop offset="0.45" stop-color="#2b8be0"/>
+      <stop offset="1" stop-color="#0b3f86"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="232" fill="url(#sea)"/>
+  <!-- Egeon (Aegaeon), the many-armed giant of the Aegean: an E whose arms break like waves -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="80">
+    <path d="M296 236 V788"/>
+    <path d="M296 276 H540 C650 276 716 214 704 150 C696 108 642 104 630 146"/>
+    <path d="M296 512 H480 C570 512 626 462 616 410 C610 378 570 374 562 406"/>
+    <path d="M296 748 H580 C700 748 772 680 758 610 C750 566 692 562 680 606"/>
+  </g>
+</svg>
